@@ -5,8 +5,9 @@ include(
     "gestalt-json", "gestalt-json-jackson3",
     "gestalt-git", "gestalt-google-cloud", "gestalt-guice",
     "gestalt-kotlin", "gestalt-micrometer", "gestalt-kodein-di",
-    "gestalt-koin-di", "gestalt-toml", "gestalt-toml-jackson3", "gestalt-validator-hibernate",
-    "gestalt-vault", "gestalt-yaml", "gestalt-yaml-jackson3"
+    "gestalt-koin-di", "gestalt-toml", "gestalt-toml-jackson3",
+    "gestalt-jfr", "gestalt-validator-hibernate", "gestalt-vault",
+    "gestalt-yaml", "gestalt-yaml-jackson3"
 )
 
 // testing utility projects
