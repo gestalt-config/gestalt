@@ -29,7 +29,7 @@ tasks.jacocoTestReport {
 
 testing {
     suites {
-        val test by getting(JvmTestSuite::class) {
+        getByName<JvmTestSuite>("test") {
             useJUnitJupiter(libs.versions.junit5.get())
             targets {
                 all {

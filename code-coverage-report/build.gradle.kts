@@ -38,11 +38,11 @@ dependencies {
 
 reporting {
     reports {
-        val testCodeCoverageReport by creating(JacocoCoverageReport::class) {
+        create<JacocoCoverageReport>("testCodeCoverageReport") {
             testSuiteName  = "test"
         }
 
-        val integrationTestCodeCoverageReport by creating(JacocoCoverageReport::class) {
+        create<JacocoCoverageReport>("integrationTestCodeCoverageReport") {
             testSuiteName  = "integration-test"
         }
     }
