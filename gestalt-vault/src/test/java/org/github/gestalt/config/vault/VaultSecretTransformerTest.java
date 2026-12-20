@@ -27,7 +27,7 @@ class VaultSecretTransformerTest {
     private static final String VAULT_TOKEN = "my-root-token";
 
     @Container
-    private static final VaultContainer vaultContainer = new VaultContainer("hashicorp/vault:2.1").withVaultToken(VAULT_TOKEN);
+    private static final VaultContainer vaultContainer = new VaultContainer("hashicorp/vault:2.2.2").withVaultToken(VAULT_TOKEN);
 
     private static Vault vault;
 
