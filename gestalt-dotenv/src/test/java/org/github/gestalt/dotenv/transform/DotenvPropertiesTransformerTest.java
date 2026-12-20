@@ -78,7 +78,8 @@ class DotenvPropertiesTransformerTest {
         assertEquals(1, result.getErrors().size());
         assertInstanceOf(DotenvErrors.NoDotenvPropertyFoundPostProcess.class, result.getErrors().get(0));
         assertEquals(ValidationLevel.ERROR, result.getErrors().get(0).level());
-        assertEquals("No Dotenv Property found for: KEY, on path: path.to.value during post process", result.getErrors().get(0).description());
+        assertEquals("No Dotenv Property found for: KEY, on path: path.to.value during post process",
+            result.getErrors().get(0).description());
     }
 
     @Test

@@ -130,10 +130,13 @@ class GestaltTest {
         }).isPresent());
 
         Assertions.assertEquals("test", gestalt.getConfigResult("db.name", TypeCapture.of(String.class), Tags.of()).results());
-        Assertions.assertEquals("test", gestalt.getConfigResult("db.name", "admin", TypeCapture.of(String.class), Tags.of()).results());
+        Assertions.assertEquals("test", gestalt.getConfigResult("db.name", "admin", TypeCapture.of(String.class),
+            Tags.of()).results());
         Assertions.assertEquals("3306", gestalt.getConfigResult("db.port", TypeCapture.of(String.class), Tags.of()).results());
-        Assertions.assertEquals(Integer.valueOf(3306), gestalt.getConfigResult("db.port", TypeCapture.of(Integer.class), Tags.of()).results());
-        Assertions.assertEquals(Long.valueOf(3306), gestalt.getConfigResult("db.port", TypeCapture.of(Long.class), Tags.of()).results());
+        Assertions.assertEquals(Integer.valueOf(3306), gestalt.getConfigResult("db.port",
+            TypeCapture.of(Integer.class), Tags.of()).results());
+        Assertions.assertEquals(Long.valueOf(3306), gestalt.getConfigResult("db.port", TypeCapture.of(Long.class),
+            Tags.of()).results());
     }
 
     @Test

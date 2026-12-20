@@ -12,5 +12,6 @@ java {
 
 dependencies {
     testImplementation(project(":gestalt-core"))
+    testImplementation(project(":gestalt-jfr"))
     testImplementation(libs.jakarta.annotation)
 }
