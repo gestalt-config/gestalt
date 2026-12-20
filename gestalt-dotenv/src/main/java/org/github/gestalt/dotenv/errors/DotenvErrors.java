@@ -8,7 +8,7 @@ import org.github.gestalt.config.entity.ValidationLevel;
  *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2026.
  */
-final public class DotenvErrors {
+public final class DotenvErrors {
 
     private DotenvErrors() {
         // private constructor for utility class
