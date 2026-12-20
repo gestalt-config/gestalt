@@ -6,7 +6,8 @@ This module provides Java Flight Recorder (JFR) integration for Gestalt configur
 
 - Records configuration access events to JFR for profiling and monitoring
 - Tracks timing information for configuration retrievals
-- Records success/failure status and error messages
+- Records success/failure status and exception types
+- Records timed observations and metrics, preserving metric tags
 - Optional metadata tagging (path, class, tags, optional flag)
 - Minimal performance overhead when not actively profiling
 
@@ -63,7 +64,7 @@ gestalt.loadConfigs();
 ### Using Command Line
 
 ```bash
-jfr dump --events "Gestalt/*" recording.jfr
+jfr print --events "Gestalt/*" recording.jfr
 ```
 
 ## Performance

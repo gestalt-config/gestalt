@@ -4,14 +4,15 @@ sidebar_position: 12
 
 ## JFR Module
 
-Gestalt provides a Java Flight Recorder (JFR) module for recording configuration access events to JFR for monitoring and profiling purposes.
+Gestalt provides a Java Flight Recorder (JFR) module for recording configuration access, timed observations, and metrics for monitoring and profiling.
 
 To use the JFR module, add `gestalt-jfr` to your build configuration.
 
 The module supports:
 - Recording configuration access events to JFR
 - Tracking timing information for configuration retrievals
-- Recording success/failure status of configuration access
+- Recording success/failure status and exception type for configuration access
+- Recording tagged observation metrics as JFR events
 - Optional tagging of events with configuration metadata
 
 ---
@@ -54,7 +55,7 @@ To view the recorded JFR events:
 
 2. **Using `jfr` command-line tool:**
    ```bash
-   jfr dump --events "Gestalt/* recording.jfr
+   jfr print --events "Gestalt/*" recording.jfr
    ```
 
 ### Configuration Options
@@ -63,7 +64,7 @@ To view the recorded JFR events:
 - `setIncludeClass`: Include the target class type in JFR events (default: false). Warning: High cardinality field
 - `setIncludeOptional`: Include whether the configuration was accessed as optional (default: false)
 - `setIncludeTags`: Include configuration tags in JFR events (default: false)
-- `setEventLabel`: Custom label for JFR events (default: "Gestalt Config Access")
+- `setEventLabel`: Custom label for configuration-access events (default: "Gestalt Config Access")
 
 ### Event Details
 
@@ -72,9 +73,11 @@ Each recorded event contains:
 - **Class**: The target class for deserialization (if enabled)
 - **Is Optional**: Whether the configuration was optional (if enabled)
 - **Tags**: Configuration tags applied to this access (if enabled)
-- **Duration**: Time taken to retrieve the configuration (in nanoseconds)
+- **Duration**: Time taken to retrieve the configuration (JFR event duration)
 - **Success**: Whether the configuration retrieval was successful
-- **Error**: Error message if the retrieval failed
+- **Error**: Exception type if retrieval throws an exception
+
+Metric events include the metric name, increment, cumulative value, and tags. Metric values are accumulated separately for each unique metric name and tag set.
 
 ### Performance Considerations
 

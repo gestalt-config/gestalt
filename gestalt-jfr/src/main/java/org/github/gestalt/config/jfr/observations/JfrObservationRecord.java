@@ -1,30 +1,28 @@
 package org.github.gestalt.config.jfr.observations;
 
+import jdk.jfr.Event;
 import org.github.gestalt.config.observations.ObservationRecord;
+import org.github.gestalt.config.tag.Tag;
 import org.github.gestalt.config.tag.Tags;
 
 /**
  * JFR implementation of ObservationRecord.
- * Holds the state of a configuration access observation for JFR recording.
+ * Holds the state of a timed JFR observation.
  *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
 public final class JfrObservationRecord implements ObservationRecord {
 
     private final String metricName;
-    private final GestaltConfigAccessEvent event;
-    private final long startTime;
+    private final Event event;
+    private final boolean configAccess;
+    private final Tags tags;
 
-    public JfrObservationRecord(String path, String targetClass, boolean isOptional, Tags tags) {
-        this.metricName = "config.get";
-        this.event = new GestaltConfigAccessEvent();
-        this.event.path = path;
-        this.event.targetClass = targetClass;
-        this.event.isOptional = isOptional;
-        this.event.tags = tags == null ? "" : tags.toString();
-        this.event.success = true;
-        this.event.errorMessage = "";
-        this.startTime = System.nanoTime();
+    JfrObservationRecord(String metricName, Event event, boolean configAccess, Tags tags) {
+        this.metricName = metricName;
+        this.event = event;
+        this.configAccess = configAccess;
+        this.tags = tags == null ? Tags.of() : tags;
     }
 
     @Override
@@ -32,25 +30,27 @@ public final class JfrObservationRecord implements ObservationRecord {
         return metricName;
     }
 
-    public GestaltConfigAccessEvent getEvent() {
+    public Event getEvent() {
         return event;
     }
 
-    public long getStartTime() {
-        return startTime;
-    }
+    public void complete(Tags finalTags, boolean includeTags) {
+        String combinedTags;
+        String error = null;
+        if (finalTags != null) {
+            error = finalTags.getTags().stream().filter(tag -> "exception".equals(tag.getKey()))
+                .findFirst()
+                .map(Tag::getValue)
+                .orElse(null);
+        }
 
-    public void complete() {
-        long endTime = System.nanoTime();
-        event.duration = endTime - startTime;
+        combinedTags = includeTags ?
+            JfrObservationTags.format(Tags.of(tags, finalTags == null ? Tags.of() : finalTags)) : "";
 
-        try {
-            event.commit();
-        } catch (Exception e) {
-            // JFR might not be available in all environments
-            System.getLogger(JfrObservationRecord.class.getName())
-                .log(System.Logger.Level.DEBUG, "Failed to commit JFR event: " + e.getMessage());
+        if (configAccess) {
+            JfrEventFactory.completeConfigAccess(event, combinedTags, error);
+        } else {
+            JfrEventFactory.completeObservation(event, combinedTags, error);
         }
     }
 }
-

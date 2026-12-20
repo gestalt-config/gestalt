@@ -2,9 +2,11 @@ package org.github.gestalt.config.jfr.config;
 
 import org.github.gestalt.config.entity.GestaltModuleConfig;
 
+import java.util.Objects;
+
 /**
  * Java Flight Recorder (JFR) specific configuration.
- * This module records configuration access events to JFR for monitoring and profiling.
+ * This module records Gestalt observations to JFR for monitoring and profiling.
  *
  * @author <a href="mailto:colin.redmond@outlook.com"> Colin Redmond </a> (c) 2025.
  */
@@ -22,7 +24,7 @@ public final class JfrModuleConfig implements GestaltModuleConfig {
         this.includeClass = includeClass;
         this.includeOptional = includeOptional;
         this.includeTags = includeTags;
-        this.eventLabel = eventLabel;
+        this.eventLabel = Objects.requireNonNull(eventLabel, "Event label cannot be null");
     }
 
     @Override

@@ -1555,7 +1555,7 @@ The following observations are exposed
 
 ## JFR (Java Flight Recorder) Observability
 
-Gestalt provides a Java Flight Recorder (JFR) implementation for recording configuration access events for monitoring and profiling.
+Gestalt provides a Java Flight Recorder (JFR) implementation for recording configuration access, timed observations, and metric events.
 
 To import the JFR implementation add `gestalt-jfr` to your build files.
 
@@ -1598,13 +1598,9 @@ There are several options to configure the JFR module.
 | includeClass | When getting a config include the class in the JFR event. This can be a high cardinality field so is not recommended.                 | false                      |
 | includeOptional | When getting a config include if the configuration is optional or default as a true or false in the JFR event.                     | false                      |
 | includeTags  | When getting a config include the tags in the request in the JFR event.                                                               | false                      |
-| eventLabel   | Provide a custom label for the JFR events.                                                                                            | Gestalt Config Access      |
+| eventLabel   | Custom label for configuration-access event types.                                                                                     | Gestalt Config Access      |
 
-The JFR module records the following information for each configuration access:
-- Duration (time taken to retrieve the configuration)
-- Success or failure status
-- Error messages (if retrieval failed)
-- Optional metadata (path, class, tags) if enabled
+Configuration-access events include JFR's event duration, success or failure status, the exception type when retrieval throws, and optional metadata (path, class, tags) when enabled. Timed observations are recorded separately. Metric events retain their tags as dimensions, so values with different tag sets are accumulated independently.
 
 To view the recorded JFR events, use JDK Mission Control (JMC) or the `jfr` command-line tool:
 
@@ -1613,7 +1609,7 @@ To view the recorded JFR events, use JDK Mission Control (JMC) or the `jfr` comm
 java -XX:StartFlightRecording=disk=true,duration=60s,filename=recording.jfr MyApp
 
 # View events with jfr tool
-jfr dump --events "Gestalt/*" recording.jfr
+jfr print --events "Gestalt/*" recording.jfr
 ```
 
 

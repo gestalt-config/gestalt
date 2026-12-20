@@ -3,6 +3,8 @@ package org.github.gestalt.config.jfr.builder;
 import org.github.gestalt.config.entity.GestaltModuleConfig;
 import org.github.gestalt.config.jfr.config.JfrModuleConfig;
 
+import java.util.Objects;
+
 /**
  * Module config for JFR (Java Flight Recorder). If you wish to customize JFR event recording,
  * register the results of this builder with {@link org.github.gestalt.config.builder.GestaltBuilder#addModuleConfig(GestaltModuleConfig)}.
@@ -138,7 +140,7 @@ public final class JfrModuleConfigBuilder {
      * @return the builder
      */
     public JfrModuleConfigBuilder setEventLabel(String eventLabel) {
-        this.eventLabel = eventLabel;
+        this.eventLabel = Objects.requireNonNull(eventLabel, "Event label cannot be null");
         return this;
     }
 }

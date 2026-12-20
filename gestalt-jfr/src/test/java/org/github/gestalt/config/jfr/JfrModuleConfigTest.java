@@ -40,6 +40,30 @@ class JfrModuleConfigTest {
     }
 
     @Test
+    void testBuilderGetters() {
+        JfrModuleConfigBuilder builder = JfrModuleConfigBuilder.builder()
+            .setIncludePath(true)
+            .setIncludeClass(true)
+            .setIncludeOptional(true)
+            .setIncludeTags(true)
+            .setEventLabel("Test Event");
+
+        assertTrue(builder.getIncludePath());
+        assertTrue(builder.getIncludeClass());
+        assertTrue(builder.getIncludeOptional());
+        assertTrue(builder.getIncludeTags());
+        assertEquals("Test Event", builder.getEventLabel());
+    }
+
+    @Test
+    void testNullEventLabelRejected() {
+        assertThrows(NullPointerException.class,
+            () -> JfrModuleConfigBuilder.builder().setEventLabel(null));
+        assertThrows(NullPointerException.class,
+            () -> new JfrModuleConfig(false, false, false, false, null));
+    }
+
+    @Test
     void testModuleConfig() {
         JfrModuleConfig config = JfrModuleConfigBuilder.builder().build();
         assertEquals("jfr", config.name());
