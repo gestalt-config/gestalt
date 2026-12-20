@@ -24,7 +24,7 @@ hocon = "1.4.10"
 # Cloud
 awsBom = "2.61.4"
 gcpLibraries = "26.97.0"
-azure = "1.3.10"
+azure = "1.3.8"
 # vault
 vault = "7.0.0"
 # Git support

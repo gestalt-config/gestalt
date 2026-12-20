@@ -138,7 +138,7 @@ public class GestaltSample {
 
     @SuppressWarnings("rawtypes")
     @Container
-    private static final VaultContainer vaultContainer = new VaultContainer("hashicorp/vault:2.2.2").withVaultToken(VAULT_TOKEN);
+    private static final VaultContainer vaultContainer = new VaultContainer("hashicorp/vault:2.2").withVaultToken(VAULT_TOKEN);
 
     private static Vault vault;
 
